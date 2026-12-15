@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f0e8"><meta name="description" content="날짜별 두 가지 음악 아카이브">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="stylesheet" href="./style.css">
+<title>Daily Music Archive</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="wordmark" href="./">D<span>·</span>M ARCHIVE</a><button class="icon-button" id="adminButton" aria-label="음악 등록">＋</button></header>
+<main>
+<section class="intro"><p class="eyebrow">A LITTLE MUSIC, EVERY DAY</p><h1>오늘의 음악을<br><em>기록합니다.</em></h1>
+<div class="date-row"><div><span class="date-label">선택한 날짜</span><p id="dateLabel" class="date-label-main"></p></div><button class="calendar-button" id="calendarButton">▦ 날짜 선택</button><input id="datePicker" type="date" hidden></div></section>
+<section class="archive"><div class="version-switch" role="tablist"><button class="version-tab active" data-version="normal" role="tab" aria-selected="true">NORMAL <span>01</span></button><button class="version-tab" data-version="alternate" role="tab" aria-selected="false">??? <span>02</span></button></div>
+<div class="version-heading"><div><p class="eyebrow" id="versionEyebrow">THE ORDINARY SIDE</p><h2 id="versionTitle">익숙한 하루</h2></div><span class="track-count" id="trackCount">00 / 02</span></div>
+<div id="trackList" class="track-list"></div><p class="empty-note" id="emptyNote">아직 이 날짜에 기록된 음악이 없어요.</p></section>
+<div class="footnote"><span>EST. 2026</span><span>EVERY DAY HAS A SOUND.</span></div>
+</main><footer><span>DAILY MUSIC ARCHIVE</span><span>LOCAL PREVIEW</span></footer>
+</div>
+<dialog id="adminDialog" class="admin-dialog">
+<form method="dialog" class="dialog-head"><div><p class="eyebrow">ARCHIVE EDITOR</p><h2>음악 기록 추가</h2></div><button class="close-button" aria-label="닫기">×</button></form>
+<form id="trackForm" class="editor-form">
+<label>날짜<input type="date" id="entryDate" required></label>
+<label>버전<select id="entryVersion"><option value="normal">NORMAL</option><option value="alternate">???</option></select></label>
+<label>곡 제목<input id="entryTitle" maxlength="100" required></label>
+<label>아티스트<input id="entryArtist" maxlength="100" required></label>
+<label>직접 재생 가능한 음원 주소<input id="entryUrl" type="url" placeholder="https://..." required><small>MP3, M4A, OGG 등의 직접 접근 가능한 HTTPS 주소를 권장해요.</small></label>
+<label>짧은 메모 (선택)<textarea id="entryNote" maxlength="180" rows="2"></textarea></label>
+<p class="editor-warning">현재 데이터는 이 브라우저에만 저장됩니다. 여러 기기 동기화와 관리자 인증은 아직 연결되지 않았어요.</p>
+<button class="save-button" type="submit">기록 저장하기</button></form>
+<div class="saved-section"><h3>이 날짜의 기록</h3><div id="savedEntries"></div></div>
+</dialog>
+<script src="./app.js" defer></script>
+</body></html>
